@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0e13" />
+    <meta name="description" content="EmberSand 开源像素物理沙盒，在浏览器中画出沙丘、水池和篝火。" />
+    <link rel="icon" href="./ember.svg" type="image/svg+xml" />
+    <title>EmberSand v2 · 像素物理沙盒</title>
+  </head>
+  <body>
+    <header>
+      <h1><img src="./ember.svg" alt="" width="32" height="36" />Ember<span>Sand</span></h1>
+      <div class="stats">
+        <span><i id="status"></i><strong id="fps">–</strong> FPS</span>
+        <span><i data-icon="particles"></i><strong id="count">0</strong> 粒子</span>
+      </div>
+      <div class="panel scenes" role="group" aria-label="切换场景，会替换当前画布">
+        <button data-scene="camp" aria-pressed="true" title="载入篝火孤岛"><i data-icon="camp"></i>篝火孤岛</button>
+        <button data-scene="lava" aria-pressed="false" title="载入熔岩湖畔"><i data-icon="lava"></i>熔岩湖畔</button>
+        <button data-scene="rain" aria-pressed="false" title="载入酸雨玻璃房"><i data-icon="rain"></i>酸雨玻璃房</button>
+      </div>
+      <nav aria-label="模拟控制" class="panel">
+        <button id="play" title="暂停 / 继续 (Space)"><i data-icon="pause"></i><span>暂停</span></button>
+        <button id="step" title="暂停并前进一帧 (.)"><i data-icon="step"></i><span>单步</span></button>
+        <div class="divider"></div>
+        <button id="reset" title="恢复当前预设场景"><i data-icon="reset"></i><span>重置</span></button>
+        <button id="clear" title="清空画布"><i data-icon="trash"></i><span>清空</span></button>
+        <div class="divider"></div>
+        <button id="audio" title="开启音效" aria-label="音效" aria-pressed="false"><i data-icon="muted"></i><span>静音</span></button>
+      </nav>
+      <button id="help" class="panel" aria-label="操作帮助" title="操作帮助 (?)"><i data-icon="help"></i></button>
+    </header>
+
+    <main>
+      <div id="stage">
+        <canvas id="world" aria-label="320 × 200 像素物理沙盒，左键绘制，右键擦除，滚轮调节笔刷"></canvas>
+        <canvas id="mist" aria-hidden="true"></canvas>
+        <canvas id="glow" aria-hidden="true"></canvas>
+        <div id="cursor" hidden></div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="panel dock">
+        <div id="materials" role="group" aria-label="选择绘制材料"></div>
+        <div class="divider"></div>
+        <div class="brush">
+          <label for="size"><i data-icon="brush"></i>笔刷大小<output for="size" id="value"></output></label>
+          <div class="slider">
+            <button id="smaller" title="缩小笔刷 ([)" aria-label="缩小笔刷"><i data-icon="minus"></i></button>
+            <input id="size" type="range" min="1" max="31" value="7" aria-label="笔刷大小" />
+            <button id="larger" title="放大笔刷 (])" aria-label="放大笔刷"><i data-icon="plus"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="hints" aria-hidden="true">
+        <span><i data-icon="mouseLeft"></i>左键绘制</span>
+        <span><i data-icon="mouseRight"></i>右键擦除</span>
+        <span><i data-icon="wheel"></i>滚轮调节笔刷</span>
+        <span><kbd>Space</kbd>暂停 / 继续</span>
+      </div>
+    </footer>
+
+    <dialog aria-labelledby="help-title" class="panel">
+      <form method="dialog">
+        <h2 id="help-title">操作帮助</h2>
+        <button title="关闭 (Esc)" aria-label="关闭帮助" autofocus><i data-icon="close"></i></button>
+      </form>
+      <dl>
+        <dt>绘制 / 擦除</dt><dd>左键拖动 / 右键拖动</dd>
+        <dt>基础材料 / 橡皮擦</dt><dd><kbd>1</kbd> – <kbd>7</kbd> / <kbd>8</kbd></dd>
+        <dt>反应材料</dt><dd><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>T</kbd> <kbd>Y</kbd></dd>
+        <dt>调节笔刷</dt><dd>滚轮 或 <kbd>[</kbd> <kbd>]</kbd></dd>
+        <dt>暂停 / 继续</dt><dd><kbd>Space</kbd></dd>
+        <dt>单步模拟</dt><dd><kbd>.</kbd></dd>
+      </dl>
+      <p>把水或沙子倒进熔岩，观察冷却和玻璃化。给植物浇水，再用火点燃枝叶、油或炸药。酸液能蚀穿石木，但穿不过玻璃。</p>
+      <p>触屏可直接拖动，暂停后也能绘制。切换场景会替换画布，「重置」恢复当前预设。音效默认关闭，点击「静音」开启。</p>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
